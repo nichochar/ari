@@ -59,7 +59,8 @@ function binaryLatex(expr: Extract<Expr, { kind: 'binary' }>): string {
       const left = wrap(expr.left, rank(expr.left) === additive);
       const right = wrap(expr.right, rightRank === additive || rightRank === negation);
       const dot = /^\d/.test(right) || (/\d$/.test(left) && right.startsWith('\\frac'));
-      return `${left}${dot ? '\\cdot ' : ''}${right}`;
+      const space = /\\[A-Za-z]+$/.test(left) && /^[A-Za-z]/.test(right);
+      return `${left}${dot ? '\\cdot ' : space ? ' ' : ''}${right}`;
     }
   }
 }
